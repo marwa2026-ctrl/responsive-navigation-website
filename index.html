@@ -1,0 +1,2353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTech | Responsive Navigation Design</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #637cff;
+      --primary-dark: #4b61e8;
+      --dark: #101426;
+      --dark-soft: #171d35;
+      --text: #20243a;
+      --muted: #777e96;
+      --light: #f7f8fc;
+      --white: #ffffff;
+      --border: #e8eaf2;
+      --gradient: linear-gradient(135deg, #637cff, #9b70ff);
+      --shadow: 0 15px 45px rgba(24, 35, 85, .09);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+    }
+
+    .container {
+      width: min(1150px, 90%);
+      margin: auto;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-label {
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .gradient-text {
+      background: var(--gradient);
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 23px;
+      border-radius: 12px;
+      background: var(--gradient);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px rgba(99, 124, 255, .25);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* NAVIGATION BAR */
+
+    .navbar {
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(230,232,241,.8);
+      transition: .3s;
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 5px 25px rgba(20,30,70,.08);
+    }
+
+    .nav-container {
+      width: min(1200px, 92%);
+      height: 82px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--gradient);
+      color: white;
+      display: grid;
+      place-items: center;
+    }
+
+    .logo span:last-child {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      color: #555d74;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: .3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-links a i {
+      margin-right: 5px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .nav-right .btn {
+      padding: 12px 19px;
+      font-size: 12px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      background: var(--light);
+      color: var(--dark);
+      border-radius: 12px;
+      font-size: 19px;
+    }
+
+    /* DESKTOP ICON ANIMATION - LAPTOP SIZE */
+
+    @media (min-width: 769px) {
+      .nav-links a i,
+      .nav-right i,
+      .logo-icon i {
+        display: inline-block;
+        transition: transform .45s ease, color .4s ease;
+      }
+
+      .nav-links a i,
+      .nav-right i {
+        animation: desktopIconFloat 3s ease-in-out infinite;
+      }
+
+      .nav-links a:hover i,
+      .nav-right a:hover i {
+        animation: none;
+        transform: rotate(360deg) scale(1.2);
+        color: var(--primary);
+      }
+
+      .logo-icon i {
+        animation: logoRotate 7s linear infinite;
+      }
+
+      .logo-icon:hover i {
+        animation: none;
+        transform: rotate(360deg) scale(1.15);
+      }
+    }
+
+    @keyframes desktopIconFloat {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-4px) rotate(8deg);
+      }
+    }
+
+    @keyframes logoRotate {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* MOBILE SIDEBAR */
+
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 12, 30, .65);
+      backdrop-filter: blur(5px);
+      z-index: 1100;
+      opacity: 0;
+      visibility: hidden;
+      transition: .4s;
+    }
+
+    .sidebar-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-sidebar {
+      position: fixed;
+      z-index: 1200;
+      top: 0;
+      right: -100%;
+      width: min(360px, 85%);
+      height: 100vh;
+      height: 100dvh;
+      background: var(--dark);
+      color: white;
+      padding: 30px;
+      transition: right .45s cubic-bezier(.77,0,.18,1);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .mobile-sidebar.active {
+      right: 0;
+    }
+
+    .sidebar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 55px;
+    }
+
+    .sidebar-top .logo {
+      color: white;
+    }
+
+    .sidebar-close {
+      width: 42px;
+      height: 42px;
+      background: rgba(255,255,255,.1);
+      color: white;
+      border-radius: 12px;
+      font-size: 18px;
+      transition: .3s;
+    }
+
+    .sidebar-close:hover {
+      background: var(--primary);
+      transform: rotate(90deg);
+    }
+
+    .sidebar-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #858da9;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .mobile-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mobile-links a {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 15px 14px;
+      border-radius: 12px;
+      color: #d3d8e9;
+      font-weight: 600;
+      font-size: 14px;
+      opacity: 0;
+      transform: translateX(30px);
+      transition: .35s;
+    }
+
+    .mobile-sidebar.active .mobile-links a {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .mobile-sidebar.active .mobile-links a:nth-child(1) { transition-delay: .08s; }
+    .mobile-sidebar.active .mobile-links a:nth-child(2) { transition-delay: .13s; }
+    .mobile-sidebar.active .mobile-links a:nth-child(3) { transition-delay: .18s; }
+    .mobile-sidebar.active .mobile-links a:nth-child(4) { transition-delay: .23s; }
+    .mobile-sidebar.active .mobile-links a:nth-child(5) { transition-delay: .28s; }
+    .mobile-sidebar.active .mobile-links a:nth-child(6) { transition-delay: .33s; }
+    .mobile-sidebar.active .mobile-links a:nth-child(7) { transition-delay: .38s; }
+
+    .mobile-links a i {
+      width: 22px;
+      color: #929fff;
+      font-size: 17px;
+      transition: .4s;
+    }
+
+    .mobile-links a:hover {
+      background: rgba(255,255,255,.08);
+      color: white;
+      padding-left: 22px;
+    }
+
+    .mobile-links a:hover i {
+      transform: rotate(360deg);
+      color: white;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      padding-top: 35px;
+    }
+
+    .sidebar-bottom p {
+      color: #a0a7bd;
+      font-size: 12px;
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+
+    .sidebar-bottom .btn {
+      width: 100%;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 760px;
+      padding: 160px 0 100px;
+      background:
+        radial-gradient(circle at 85% 30%, rgba(114,132,255,.15), transparent 28%),
+        radial-gradient(circle at 10% 80%, rgba(159,112,255,.09), transparent 30%),
+        #fbfcff;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px;
+      border-radius: 30px;
+      background: #eef0ff;
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 25px;
+    }
+
+    .hero-tag i {
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      50% { opacity: .35; transform: scale(.8); }
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(42px, 6vw, 66px);
+      line-height: 1.08;
+      letter-spacing: -3px;
+      margin-bottom: 23px;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 50px;
+    }
+
+    .hero-stats h3 {
+      font-family: 'Space Grotesk';
+      font-size: 25px;
+    }
+
+    .hero-stats p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    /* HERO NAV MOCKUP */
+
+    .hero-visual {
+      position: relative;
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mockup-card {
+      width: 100%;
+      max-width: 480px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 30px 80px rgba(35,47,105,.13);
+      padding: 20px;
+      transform: rotate(-3deg);
+      animation: mockupFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes mockupFloat {
+      0%,100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-13px) rotate(-1deg); }
+    }
+
+    .mockup-browser {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+
+    .mockup-browser span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #d9dce8;
+    }
+
+    .mockup-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      margin-bottom: 22px;
+    }
+
+    .mockup-logo {
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .mockup-links {
+      display: flex;
+      gap: 15px;
+      color: #8b91a6;
+      font-size: 9px;
+    }
+
+    .mockup-cta {
+      padding: 8px 12px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: white;
+      font-size: 9px;
+    }
+
+    .mockup-content {
+      background: #f5f6ff;
+      border-radius: 14px;
+      padding: 32px 22px;
+      text-align: center;
+    }
+
+    .mockup-content h3 {
+      font-family: 'Space Grotesk';
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .mockup-content p {
+      color: #8990a6;
+      font-size: 10px;
+      line-height: 1.8;
+      max-width: 260px;
+      margin: auto;
+    }
+
+    .mockup-blocks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .mockup-blocks span {
+      height: 65px;
+      background: white;
+      border-radius: 10px;
+    }
+
+    .floating-icon {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 17px;
+      display: grid;
+      place-items: center;
+      background: white;
+      color: var(--primary);
+      box-shadow: var(--shadow);
+      font-size: 22px;
+      animation: floating 4s ease-in-out infinite;
+    }
+
+    .floating-icon.one { top: 20px; right: 5px; }
+    .floating-icon.two { bottom: 30px; left: 0; animation-delay: 1s; }
+    .floating-icon.three { bottom: 5px; right: 50px; animation-delay: 2s; }
+
+    @keyframes floating {
+      0%,100% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(-15px) rotate(12deg); }
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .about-visual {
+      min-height: 360px;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #eef0ff, #f8f2ff);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-icon {
+      width: 160px;
+      height: 160px;
+      border-radius: 45px;
+      display: grid;
+      place-items: center;
+      font-size: 65px;
+      color: white;
+      background: var(--gradient);
+      box-shadow: 0 25px 55px rgba(99,124,255,.3);
+      transform: rotate(-10deg);
+      animation: aboutRotate 7s ease-in-out infinite;
+    }
+
+    @keyframes aboutRotate {
+      0%,100% { transform: rotate(-10deg) scale(1); }
+      50% { transform: rotate(10deg) scale(1.08); }
+    }
+
+    .about-content h2 {
+      font-family: 'Space Grotesk';
+      font-size: 39px;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+      margin-bottom: 17px;
+    }
+
+    .about-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .about-point {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .about-point i {
+      color: var(--primary);
+    }
+
+    /* WHAT WE DO */
+
+    .what-section {
+      background: var(--light);
+    }
+
+    .what-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .what-card {
+      padding: 30px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      transition: .35s;
+    }
+
+    .what-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+    }
+
+    .what-card .icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: #eef0ff;
+      color: var(--primary);
+      font-size: 21px;
+      margin-bottom: 22px;
+      transition: .5s;
+    }
+
+    .what-card:hover .icon {
+      transform: rotate(360deg);
+      background: var(--gradient);
+      color: white;
+    }
+
+    .what-card h3 {
+      font-family: 'Space Grotesk';
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .what-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* NAVIGATION TEMPLATES */
+
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .template-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: .35s;
+    }
+
+    .template-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow);
+    }
+
+    .template-preview {
+      min-height: 190px;
+      padding: 22px;
+      background: #f5f6fb;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .template-info {
+      padding: 23px;
+    }
+
+    .template-info h3 {
+      font-family: 'Space Grotesk';
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .template-info p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .template-number {
+      font-size: 11px;
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    /* TEMPLATE 1 */
+
+    .preview-horizontal {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 17px;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(20,30,70,.06);
+    }
+
+    .preview-logo {
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .preview-menu {
+      display: flex;
+      gap: 15px;
+      font-size: 9px;
+      color: #747b91;
+    }
+
+    .preview-button {
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: var(--primary);
+      color: white;
+      font-size: 9px;
+    }
+
+    /* TEMPLATE 2 */
+
+    .preview-centered {
+      background: white;
+      padding: 18px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(20,30,70,.06);
+    }
+
+    .preview-centered .preview-logo {
+      margin-bottom: 17px;
+      font-size: 17px;
+    }
+
+    .preview-centered .preview-menu {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* TEMPLATE 3 */
+
+    .preview-sidebar {
+      display: flex;
+      gap: 13px;
+      height: 150px;
+    }
+
+    .preview-sidebar-menu {
+      width: 35%;
+      background: var(--dark);
+      color: white;
+      padding: 15px 10px;
+      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      font-size: 9px;
+    }
+
+    .preview-sidebar-menu strong {
+      color: #aab4ff;
+      margin-bottom: 5px;
+    }
+
+    .preview-sidebar-content {
+      flex: 1;
+      border-radius: 9px;
+      background: white;
+      padding: 20px;
+    }
+
+    .preview-sidebar-content span {
+      display: block;
+      width: 80%;
+      height: 8px;
+      border-radius: 10px;
+      background: #e7e9f4;
+      margin-bottom: 12px;
+    }
+
+    .preview-sidebar-content span:first-child {
+      width: 60%;
+      height: 15px;
+      background: #c9d0ff;
+    }
+
+    /* TEMPLATE 4 */
+
+    .preview-mega {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 5px 20px rgba(20,30,70,.06);
+    }
+
+    .preview-mega-top {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--border);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .preview-mega-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding-top: 15px;
+    }
+
+    .preview-mega-grid div {
+      background: #f3f4fa;
+      border-radius: 7px;
+      padding: 13px 8px;
+      text-align: center;
+      font-size: 9px;
+      color: #727990;
+    }
+
+    .preview-mega-grid i {
+      display: block;
+      color: var(--primary);
+      font-size: 16px;
+      margin-bottom: 7px;
+    }
+
+    /* SERVICES */
+
+    .services-section {
+      background: var(--dark);
+      color: white;
+    }
+
+    .services-section .section-heading p {
+      color: #a0a8c0;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      padding: 30px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 18px;
+      background: rgba(255,255,255,.04);
+      transition: .35s;
+    }
+
+    .service-card:hover {
+      background: rgba(255,255,255,.08);
+      transform: translateY(-7px);
+      border-color: rgba(130,145,255,.5);
+    }
+
+    .service-card i {
+      font-size: 27px;
+      color: #9daaff;
+      margin-bottom: 23px;
+      transition: .5s;
+    }
+
+    .service-card:hover i {
+      transform: rotate(360deg) scale(1.15);
+    }
+
+    .service-card h3 {
+      font-family: 'Space Grotesk';
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      font-size: 13px;
+      line-height: 1.8;
+      color: #a0a8c0;
+    }
+
+    /* HOW WE WORK */
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .process-card {
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      position: relative;
+    }
+
+    .process-number {
+      font-family: 'Space Grotesk';
+      font-size: 35px;
+      color: #d9ddff;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .process-card h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .process-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* TESTIMONIALS */
+
+    .testimonials-section {
+      background: var(--light);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .testimonial-card {
+      padding: 28px;
+      border-radius: 18px;
+      background: white;
+      border: 1px solid var(--border);
+      transition: .35s;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow);
+    }
+
+    .testimonial-stars {
+      color: #ffb84d;
+      font-size: 13px;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-card blockquote {
+      color: #687087;
+      font-size: 13px;
+      line-height: 1.9;
+      margin-bottom: 25px;
+    }
+
+    .testimonial-person {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .testimonial-avatar {
+      width: 43px;
+      height: 43px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--gradient);
+      color: white;
+      font-weight: 800;
+    }
+
+    .testimonial-person h4 {
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .testimonial-person p {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* FAQ */
+
+    .faq-container {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 23px 0;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      text-align: left;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .faq-question i {
+      color: var(--primary);
+      transition: .3s;
+    }
+
+    .faq-item.active .faq-question i {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease;
+    }
+
+    .faq-answer p {
+      padding: 0 35px 22px 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    /* CONTACT */
+
+    .contact-section {
+      background: var(--light);
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 45px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-info h3 {
+      font-family: 'Space Grotesk';
+      font-size: 27px;
+      margin-bottom: 15px;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+      margin-bottom: 25px;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin: 18px 0;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .contact-detail i {
+      color: var(--primary);
+      width: 20px;
+    }
+
+    .contact-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      font: inherit;
+      font-size: 12px;
+      transition: .3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99,124,255,.1);
+    }
+
+    .form-group textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      background: var(--dark);
+      color: white;
+      padding: 65px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 45px;
+    }
+
+    .footer-about p {
+      color: #a0a8c0;
+      font-size: 12px;
+      line-height: 1.9;
+      max-width: 270px;
+      margin-top: 18px;
+    }
+
+    .footer-column h4 {
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .footer-column a {
+      display: block;
+      color: #a0a8c0;
+      font-size: 12px;
+      margin-bottom: 13px;
+      transition: .3s;
+    }
+
+    .footer-column a:hover {
+      color: white;
+      transform: translateX(5px);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .footer-socials a {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: rgba(255,255,255,.08);
+      color: white;
+      transition: .3s;
+    }
+
+    .footer-socials a:hover {
+      background: var(--primary);
+      transform: rotate(360deg);
+    }
+
+    .footer-bottom {
+      padding-top: 23px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      color: #929bb5;
+      font-size: 11px;
+    }
+
+    /* SCROLL ANIMATION */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* BACK TO TOP */
+
+    .back-to-top {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 45px;
+      height: 45px;
+      border-radius: 13px;
+      background: var(--gradient);
+      color: white;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(15px);
+      transition: .3s;
+      z-index: 900;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-5px);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1000px) {
+      .nav-links {
+        gap: 17px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .hero-grid {
+        gap: 35px;
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        padding: 75px 0;
+      }
+
+      .nav-container {
+        height: 72px;
+      }
+
+      .nav-links,
+      .nav-right .btn {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: grid;
+        place-items: center;
+      }
+
+      .hero {
+        padding-top: 125px;
+        min-height: auto;
+      }
+
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        gap: 45px;
+      }
+
+      .hero-visual {
+        min-height: 370px;
+      }
+
+      .hero-stats {
+        gap: 25px;
+      }
+
+      .what-grid,
+      .services-grid,
+      .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .about-visual {
+        min-height: 300px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: 90%;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero-stats {
+        gap: 20px;
+      }
+
+      .hero-stats h3 {
+        font-size: 21px;
+      }
+
+      .hero-visual {
+        min-height: 310px;
+      }
+
+      .mockup-card {
+        padding: 13px;
+      }
+
+      .mockup-links {
+        gap: 7px;
+        font-size: 7px;
+      }
+
+      .mockup-content h3 {
+        font-size: 19px;
+      }
+
+      .floating-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 17px;
+      }
+
+      .what-grid,
+      .services-grid,
+      .templates-grid,
+      .testimonials-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-points {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-box {
+        padding: 25px 18px;
+      }
+
+      .contact-form {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group.full {
+        grid-column: auto;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 20px;
+      }
+
+      .footer-about {
+        grid-column: 1 / -1;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .section-heading h2 {
+        font-size: 34px;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+
+      <a href="#home" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-compass"></i></span>
+        Nova<span>Tech</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#home" class="active"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="#about"><i class="fa-solid fa-circle-info"></i> About</a>
+        <a href="#templates"><i class="fa-solid fa-layer-group"></i> Templates</a>
+        <a href="#services"><i class="fa-solid fa-gear"></i> Services</a>
+        <a href="#testimonials"><i class="fa-solid fa-star"></i> Reviews</a>
+        <a href="#faq"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="#contact" class="btn">Let's Talk <i class="fa-solid fa-arrow-right"></i></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MOBILE SIDEBAR -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="mobile-sidebar" id="mobileSidebar">
+
+    <div class="sidebar-top">
+      <a href="#home" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-compass"></i></span>
+        Nova<span>Tech</span>
+      </a>
+
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <p class="sidebar-label">MAIN MENU</p>
+
+    <nav class="mobile-links">
+      <a href="#home"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="#about"><i class="fa-solid fa-circle-info"></i> About Us</a>
+      <a href="#what-we-do"><i class="fa-solid fa-lightbulb"></i> What We Do</a>
+      <a href="#templates"><i class="fa-solid fa-layer-group"></i> Templates</a>
+      <a href="#services"><i class="fa-solid fa-gear"></i> Services</a>
+      <a href="#testimonials"><i class="fa-solid fa-star"></i> Testimonials</a>
+      <a href="#faq"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+      <a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <p>Great navigation creates a better digital experience. Let's build something amazing.</p>
+      <a href="#contact" class="btn">Get In Touch <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+  </aside>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+
+      <div class="hero-content reveal">
+        <div class="hero-tag">
+          <i class="fa-solid fa-circle-check"></i>
+          SMART NAVIGATION DESIGN
+        </div>
+
+        <h1>Navigation that makes every <span class="gradient-text">journey simple.</span></h1>
+
+        <p class="hero-description">
+          We design modern, responsive, and user-friendly navigation systems
+          that help people explore websites with confidence and ease.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#templates" class="btn">Explore Templates <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#about" class="btn btn-outline">Discover More</a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <h3>100%</h3>
+            <p>Responsive Design</p>
+          </div>
+          <div>
+            <h3>20+</h3>
+            <p>Design Concepts</p>
+          </div>
+          <div>
+            <h3>24/7</h3>
+            <p>Easy Navigation</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+
+        <div class="floating-icon one"><i class="fa-solid fa-bars"></i></div>
+        <div class="floating-icon two"><i class="fa-solid fa-mobile-screen"></i></div>
+        <div class="floating-icon three"><i class="fa-solid fa-laptop"></i></div>
+
+        <div class="mockup-card">
+          <div class="mockup-browser">
+            <span></span><span></span><span></span>
+          </div>
+
+          <div class="mockup-nav">
+            <div class="mockup-logo">NovaTech.</div>
+            <div class="mockup-links">
+              <span>Home</span>
+              <span>About</span>
+              <span>Services</span>
+              <span>Contact</span>
+            </div>
+            <div class="mockup-cta">Explore</div>
+          </div>
+
+          <div class="mockup-content">
+            <h3>Design Your Experience</h3>
+            <p>Beautiful navigation makes every interaction easier and more enjoyable.</p>
+            <div class="mockup-blocks">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container about-grid">
+
+      <div class="about-visual reveal">
+        <div class="about-icon">
+          <i class="fa-solid fa-compass-drafting"></i>
+        </div>
+      </div>
+
+      <div class="about-content reveal">
+        <div class="section-label">01 — ABOUT US</div>
+        <h2>We make website navigation <span class="gradient-text">simple and smart.</span></h2>
+
+        <p>
+          NovaTech focuses on creating modern navigation experiences that
+          connect users with the information they need. We believe a great
+          website starts with a clear and organized structure.
+        </p>
+
+        <p>
+          From simple navigation bars to advanced mega menus and mobile
+          sidebars, we create designs that work beautifully across devices.
+        </p>
+
+        <div class="about-points">
+          <div class="about-point"><i class="fa-solid fa-circle-check"></i> User-friendly layouts</div>
+          <div class="about-point"><i class="fa-solid fa-circle-check"></i> Responsive interfaces</div>
+          <div class="about-point"><i class="fa-solid fa-circle-check"></i> Modern animations</div>
+          <div class="about-point"><i class="fa-solid fa-circle-check"></i> Clean design</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section class="section what-section" id="what-we-do">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <div class="section-label">02 — WHAT WE DO</div>
+        <h2>Creating better ways to <span class="gradient-text">navigate.</span></h2>
+        <p>
+          We combine design, technology, and user experience to create
+          navigation systems that are beautiful and practical.
+        </p>
+      </div>
+
+      <div class="what-grid">
+
+        <article class="what-card reveal">
+          <div class="icon"><i class="fa-solid fa-desktop"></i></div>
+          <h3>Website Navigation</h3>
+          <p>Organized navigation bars that help visitors explore websites quickly and easily.</p>
+        </article>
+
+        <article class="what-card reveal">
+          <div class="icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+          <h3>Mobile Experiences</h3>
+          <p>Mobile-first menus, slide-in sidebars, and touch-friendly navigation controls.</p>
+        </article>
+
+        <article class="what-card reveal">
+          <div class="icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <h3>Interactive Design</h3>
+          <p>Creative hover effects, transitions, animations, and interactive components.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMPLATES -->
+  <section class="section" id="templates">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <div class="section-label">03 — NAVIGATION TEMPLATES</div>
+        <h2>Explore our navigation <span class="gradient-text">design collection.</span></h2>
+        <p>
+          Different websites need different navigation styles. Here are some
+          popular layouts designed for different purposes.
+        </p>
+      </div>
+
+      <div class="templates-grid">
+
+        <article class="template-card reveal">
+          <div class="template-preview">
+            <div class="preview-horizontal">
+              <div class="preview-logo">Brand.</div>
+              <div class="preview-menu">
+                <span>Home</span><span>About</span><span>Work</span><span>Contact</span>
+              </div>
+              <div class="preview-button">Get Started</div>
+            </div>
+          </div>
+
+          <div class="template-info">
+            <div class="template-number">TEMPLATE 01</div>
+            <h3>Classic Horizontal Navbar</h3>
+            <p>A clean and familiar navigation layout for business websites, portfolios, and landing pages.</p>
+          </div>
+        </article>
+
+        <article class="template-card reveal">
+          <div class="template-preview">
+            <div class="preview-centered">
+              <div class="preview-logo">Creative Studio</div>
+              <div class="preview-menu">
+                <span>Home</span><span>About</span><span>Portfolio</span><span>Contact</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="template-info">
+            <div class="template-number">TEMPLATE 02</div>
+            <h3>Centered Navigation</h3>
+            <p>A balanced and elegant navigation design for creative agencies and personal portfolios.</p>
+          </div>
+        </article>
+
+        <article class="template-card reveal">
+          <div class="template-preview">
+            <div class="preview-sidebar">
+              <div class="preview-sidebar-menu">
+                <strong>Dashboard</strong>
+                <span>Overview</span>
+                <span>Analytics</span>
+                <span>Settings</span>
+                <span>Profile</span>
+              </div>
+
+              <div class="preview-sidebar-content">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="template-info">
+            <div class="template-number">TEMPLATE 03</div>
+            <h3>Vertical Sidebar Navigation</h3>
+            <p>Ideal for dashboards, admin panels, and applications with multiple navigation options.</p>
+          </div>
+        </article>
+
+        <article class="template-card reveal">
+          <div class="template-preview">
+            <div class="preview-mega">
+              <div class="preview-mega-top">
+                <span>BRAND.</span>
+                <span>Home &nbsp; Products &nbsp; Resources &nbsp; Contact</span>
+              </div>
+
+              <div class="preview-mega-grid">
+                <div><i class="fa-solid fa-laptop"></i>Technology</div>
+                <div><i class="fa-solid fa-briefcase"></i>Business</div>
+                <div><i class="fa-solid fa-graduation-cap"></i>Education</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="template-info">
+            <div class="template-number">TEMPLATE 04</div>
+            <h3>Mega Menu Navigation</h3>
+            <p>A larger navigation panel that organizes multiple pages and categories in one place.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section services-section" id="services">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <div class="section-label">04 — OUR SERVICES</div>
+        <h2>Everything you need for a <span class="gradient-text">better experience.</span></h2>
+        <p>Our services focus on making navigation useful, accessible, and visually appealing.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <article class="service-card reveal">
+          <i class="fa-solid fa-code"></i>
+          <h3>Frontend Development</h3>
+          <p>Building responsive navigation interfaces with HTML, CSS, and JavaScript.</p>
+        </article>
+
+        <article class="service-card reveal">
+          <i class="fa-solid fa-palette"></i>
+          <h3>UI/UX Design</h3>
+          <p>Creating visually consistent interfaces that improve the user's experience.</p>
+        </article>
+
+        <article class="service-card reveal">
+          <i class="fa-solid fa-mobile-screen"></i>
+          <h3>Responsive Design</h3>
+          <p>Adapting layouts for mobile phones, tablets, laptops, and desktop screens.</p>
+        </article>
+
+        <article class="service-card reveal">
+          <i class="fa-solid fa-bolt"></i>
+          <h3>Animation Effects</h3>
+          <p>Adding smooth transitions, interactive icons, and modern motion effects.</p>
+        </article>
+
+        <article class="service-card reveal">
+          <i class="fa-solid fa-bars-progress"></i>
+          <h3>Menu Systems</h3>
+          <p>Developing dropdown menus, sidebars, mega menus, and mobile navigation.</p>
+        </article>
+
+        <article class="service-card reveal">
+          <i class="fa-solid fa-universal-access"></i>
+          <h3>Accessibility</h3>
+          <p>Making navigation easier to use with clear labels and keyboard controls.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="process">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <div class="section-label">OUR PROCESS</div>
+        <h2>How we bring ideas to <span class="gradient-text">life.</span></h2>
+        <p>Every successful navigation experience starts with a clear process.</p>
+      </div>
+
+      <div class="process-grid">
+
+        <article class="process-card reveal">
+          <div class="process-number">01</div>
+          <h3>Understand</h3>
+          <p>We understand the website's goals and the needs of its users.</p>
+        </article>
+
+        <article class="process-card reveal">
+          <div class="process-number">02</div>
+          <h3>Plan</h3>
+          <p>We organize pages and create a clear navigation structure.</p>
+        </article>
+
+        <article class="process-card reveal">
+          <div class="process-number">03</div>
+          <h3>Design</h3>
+          <p>We create modern layouts with responsive behavior and animations.</p>
+        </article>
+
+        <article class="process-card reveal">
+          <div class="process-number">04</div>
+          <h3>Improve</h3>
+          <p>We test the navigation and improve the experience across devices.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonials-section" id="testimonials">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <div class="section-label">05 — TESTIMONIALS</div>
+        <h2>What people say about <span class="gradient-text">our work.</span></h2>
+        <p>Feedback helps us understand what works and how we can make the experience even better.</p>
+      </div>
+
+      <div class="testimonials-grid">
+
+        <article class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <blockquote>
+            "The navigation design is clean and easy to understand. It makes
+            exploring the website feel simple and comfortable."
+          </blockquote>
+          <div class="testimonial-person">
+            <div class="testimonial-avatar">AM</div>
+            <div>
+              <h4>Alex Morgan</h4>
+              <p>UI/UX Designer</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <blockquote>
+            "I really like the responsive layout. The mobile sidebar feels
+            smooth, and the desktop version looks professional."
+          </blockquote>
+          <div class="testimonial-person">
+            <div class="testimonial-avatar">SJ</div>
+            <div>
+              <h4>Sarah Johnson</h4>
+              <p>Frontend Developer</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <blockquote>
+            "The animations and interactive elements make the interface feel
+            modern without making it difficult to use."
+          </blockquote>
+          <div class="testimonial-person">
+            <div class="testimonial-avatar">DL</div>
+            <div>
+              <h4>Daniel Lee</h4>
+              <p>Web Designer</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p style="text-align:center;color:#8a90a3;font-size:11px;margin-top:22px;">
+        Sample testimonials for demonstration purposes.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+
+      <div class="section-heading reveal" style="margin-left:auto;margin-right:auto;text-align:center;">
+        <div class="section-label">06 — FAQ</div>
+        <h2>Frequently asked <span class="gradient-text">questions.</span></h2>
+        <p>Find answers to common questions about responsive navigation design.</p>
+      </div>
+
+      <div class="faq-container reveal">
+
+        <div class="faq-item">
+          <button class="faq-question">
+            What is website navigation?
+            <i class="fa-solid fa-plus"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Website navigation is a collection of links and menus that helps visitors move between different pages and sections of a website.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Why is responsive navigation important?
+            <i class="fa-solid fa-plus"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Responsive navigation adjusts to different screen sizes, making websites easier to use on mobile phones, tablets, laptops, and desktops.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            What is a mobile sidebar menu?
+            <i class="fa-solid fa-plus"></i>
+          </button>
+          <div class="faq-answer">
+            <p>A mobile sidebar is a menu that slides into view from the side of the screen when a visitor clicks the menu button.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Which technologies are used for navigation?
+            <i class="fa-solid fa-plus"></i>
+          </button>
+          <div class="faq-answer">
+            <p>HTML creates the structure, CSS handles the styling and responsive layout, and JavaScript adds interactive behavior.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Can navigation menus include animations?
+            <i class="fa-solid fa-plus"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. CSS transitions and animations can create smooth dropdowns, rotating icons, sliding sidebars, and other interactive effects.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            What makes a good navigation design?
+            <i class="fa-solid fa-plus"></i>
+          </button>
+          <div class="faq-answer">
+            <p>A good navigation design is clear, consistent, accessible, responsive, and easy for visitors to understand.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <div class="section-label">GET IN TOUCH</div>
+        <h2>Let's create something <span class="gradient-text">great together.</span></h2>
+        <p>Have a question or an idea? Send us a message.</p>
+      </div>
+
+      <div class="contact-box reveal">
+
+        <div class="contact-info">
+          <h3>Let's talk about your project.</h3>
+          <p>
+            We would love to hear about your ideas and help you create a
+            better digital experience.
+          </p>
+
+          <div class="contact-detail">
+            <i class="fa-solid fa-envelope"></i>
+            hello@novatech.com
+          </div>
+
+          <div class="contact-detail">
+            <i class="fa-solid fa-location-dot"></i>
+            Digital Services Worldwide
+          </div>
+
+          <div class="contact-detail">
+            <i class="fa-solid fa-clock"></i>
+            Monday – Friday
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+          </div>
+
+          <div class="form-group full">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" placeholder="What is your message about?" required>
+          </div>
+
+          <div class="form-group full">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Write your message..." required></textarea>
+          </div>
+
+          <div class="form-group full">
+            <button type="submit" class="btn">
+              Send Message <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-about">
+          <a href="#home" class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-compass"></i></span>
+            Nova<span>Tech</span>
+          </a>
+
+          <p>
+            Creating modern, responsive, and user-friendly navigation
+            experiences for the digital world.
+          </p>
+
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <a href="#home">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#what-we-do">What We Do</a>
+          <a href="#templates">Templates</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Our Services</h4>
+          <a href="#services">Web Development</a>
+          <a href="#services">UI/UX Design</a>
+          <a href="#services">Responsive Design</a>
+          <a href="#services">Animation</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Explore</h4>
+          <a href="#process">Our Process</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 NovaTech. All rights reserved.</p>
+        <p>Designed with creativity and care.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </a>
+
+  <script>
+    // MOBILE SIDEBAR
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("mobileSidebar");
+    const overlay = document.getElementById("sidebarOverlay");
+    const closeButton = document.getElementById("sidebarClose");
+    const mobileLinks = document.querySelectorAll(".mobile-links a");
+
+    function openMenu() {
+      sidebar.classList.add("active");
+      overlay.classList.add("active");
+      document.body.classList.add("menu-open");
+      menuToggle.setAttribute("aria-expanded", "true");
+    }
+
+    function closeMenu() {
+      sidebar.classList.remove("active");
+      overlay.classList.remove("active");
+      document.body.classList.remove("menu-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+
+    menuToggle.addEventListener("click", openMenu);
+    closeButton.addEventListener("click", closeMenu);
+    overlay.addEventListener("click", closeMenu);
+
+    mobileLinks.forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    });
+
+    // NAVBAR SCROLL EFFECT
+    const navbar = document.getElementById("navbar");
+
+    window.addEventListener("scroll", () => {
+      navbar.classList.toggle("scrolled", window.scrollY > 30);
+    });
+
+    // SCROLL REVEAL ANIMATION
+    const revealElements = document.querySelectorAll(".reveal");
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
+
+    revealElements.forEach(element => {
+      revealObserver.observe(element);
+    });
+
+    // FAQ ACCORDION
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    faqItems.forEach(item => {
+      const question = item.querySelector(".faq-question");
+      const answer = item.querySelector(".faq-answer");
+
+      question.addEventListener("click", () => {
+        const isOpen = item.classList.contains("active");
+
+        faqItems.forEach(otherItem => {
+          otherItem.classList.remove("active");
+          otherItem.querySelector(".faq-answer").style.maxHeight = null;
+        });
+
+        if (!isOpen) {
+          item.classList.add("active");
+          answer.style.maxHeight = answer.scrollHeight + "px";
+        }
+      });
+    });
+
+    // ACTIVE NAVIGATION LINK
+    const sections = document.querySelectorAll("section[id]");
+    const desktopLinks = document.querySelectorAll(".nav-links a");
+
+    window.addEventListener("scroll", () => {
+      let currentSection = "";
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 150;
+
+        if (window.scrollY >= sectionTop) {
+          currentSection = section.getAttribute("id");
+        }
+      });
+
+      desktopLinks.forEach(link => {
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + currentSection) {
+          link.classList.add("active");
+        }
+      });
+    });
+
+    // BACK TO TOP BUTTON
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      backToTop.classList.toggle("show", window.scrollY > 500);
+    });
+
+    // CONTACT FORM DEMO
+    const contactForm = document.getElementById("contactForm");
+
+    contactForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+
+      alert("Thank you, " + name + "! Your message has been received in this demo.");
+
+      contactForm.reset();
+    });
+  </script>
+
+</body>
+</html>
